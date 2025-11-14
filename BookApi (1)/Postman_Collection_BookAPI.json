@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "BookAPI Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "b8f5c1a0-2c1d-4d9e-9a5e-000000000001"
+  },
+  "item": [
+    {
+      "name": "Get All",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/book?action=getAll",
+          "host": ["{{baseUrl}}"],
+          "path": ["book"],
+          "query": [{"key":"action","value":"getAll"}]
+        }
+      }
+    },
+    {
+      "name": "Resolve bookId by codigoRegistro",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/book?action=getAll",
+          "host": ["{{baseUrl}}"],
+          "path": ["book"],
+          "query": [{"key":"action","value":"getAll"}]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const data = pm.response.json() || [];",
+              "const target = pm.environment.get('codigoRegistro');",
+              "let found = null;",
+              "if (Array.isArray(data)) {",
+              "  found = data.find(b => b && b.codigoRegistro === target);",
+              "}",
+              "if (found && found.id != null) {",
+              "  pm.environment.set('bookId', String(found.id));",
+              "  pm.test('bookId seteado', function () { pm.expect(found.id).to.be.a('number'); });",
+              "} else {",
+              "  pm.test('No se encontró codigoRegistro ' + target, function () { pm.expect.fail('No se encontró el registro'); });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get By Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/book?action=getById&id={{bookId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["book"],
+          "query": [
+            {"key":"action","value":"getById"},
+            {"key":"id","value":"{{bookId}}"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/book?action=search&query=meditaciones",
+          "host": ["{{baseUrl}}"],
+          "path": ["book"],
+          "query": [
+            {"key":"action","value":"search"},
+            {"key":"query","value":"meditaciones"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get External (OpenLibrary)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/book?action=getExternal&param=harry%20potter",
+          "host": ["{{baseUrl}}"],
+          "path": ["book"],
+          "query": [
+            {"key":"action","value":"getExternal"},
+            {"key":"param","value":"harry potter"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key":"Content-Type","value":"application/x-www-form-urlencoded"}
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {"key":"codigoRegistro","value":"BR-0002"},
+            {"key":"isbn","value":"9780140449334"},
+            {"key":"titulo","value":"Meditations"},
+            {"key":"subtitulo","value":""},
+            {"key":"autores","value":"[\"Marcus Aurelius\"]"},
+            {"key":"editorial","value":"Penguin"},
+            {"key":"fechaPublicacion","value":"2006-05-30"},
+            {"key":"numeroPaginas","value":"304"},
+            {"key":"idioma","value":"en"},
+            {"key":"generos","value":"Philosophy"},
+            {"key":"sinopsis","value":"Stoic philosophy"},
+            {"key":"portadaUrl","value":"https://covers.openlibrary.org/b/isbn/9780140449334-L.jpg"},
+            {"key":"nombreLector","value":"Ana"},
+            {"key":"emailLector","value":"ana@example.com"},
+            {"key":"estadoLectura","value":"Por leer"},
+            {"key":"calificacion","value":""},
+            {"key":"reseña","value":""},
+            {"key":"fechaInicio","value":""},
+            {"key":"fechaFin","value":""},
+            {"key":"observaciones","value":""}
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/book?action=create",
+          "host": ["{{baseUrl}}"],
+          "path": ["book"],
+          "query": [{"key":"action","value":"create"}]
+        }
+      }
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key":"Content-Type","value":"application/x-www-form-urlencoded"}
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {"key":"codigoRegistro","value":"BR-0002"},
+            {"key":"isbn","value":"9780140449334"},
+            {"key":"titulo","value":"Meditations (Updated)"},
+            {"key":"subtitulo","value":""},
+            {"key":"autores","value":"[\"Marcus Aurelius\"]"},
+            {"key":"editorial","value":"Penguin"},
+            {"key":"fechaPublicacion","value":"2006-05-30"},
+            {"key":"numeroPaginas","value":"304"},
+            {"key":"idioma","value":"en"},
+            {"key":"generos","value":"Philosophy"},
+            {"key":"sinopsis","value":"Stoic philosophy"},
+            {"key":"portadaUrl","value":"https://covers.openlibrary.org/b/isbn/9780140449334-L.jpg"},
+            {"key":"nombreLector","value":"Ana"},
+            {"key":"emailLector","value":"ana@example.com"},
+            {"key":"estadoLectura","value":"Leído"},
+            {"key":"calificacion","value":"9"},
+            {"key":"reseña","value":"Excelente"},
+            {"key":"fechaInicio","value":"2024-01-01"},
+            {"key":"fechaFin","value":"2024-01-20"},
+            {"key":"observaciones","value":""}
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/book?action=update&id={{bookId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["book"],
+          "query": [
+            {"key":"action","value":"update"},
+            {"key":"id","value":"{{bookId}}"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/book?id={{bookId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["book"],
+          "query": [
+            {"key":"id","value":"{{bookId}}"}
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/BookApi"
+    },
+    {
+      "key": "bookId",
+      "value": "{{bookId}}"
+    },
+    {
+      "key": "codigoRegistro",
+      "value": "{{codigoRegistro}}"
+    }
+  ]
+}

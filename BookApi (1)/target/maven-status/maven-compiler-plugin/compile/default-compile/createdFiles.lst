@@ -1,0 +1,9 @@
+sena\adso\dao\BookDAOImpl.class
+sena\adso\model\Book.class
+sena\adso\util\LocalDateAdapter.class
+sena\adso\servlet\BookServlet$1.class
+sena\adso\servlet\BookServlet.class
+sena\adso\util\DatabaseConnection.class
+sena\adso\dao\BookDAO.class
+sena\adso\dao\BookDAOImpl$1.class
+sena\adso\util\LocalDateTimeAdapter.class
